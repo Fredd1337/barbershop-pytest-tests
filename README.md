@@ -4,6 +4,8 @@
 
 A QA automation portfolio covering public appointment booking and staff workflows. The [TypeScript + Playwright suite](https://github.com/Fredd1337/barbershop-playwright-tests) covers the same cases against the same application. This edition uses pytest for execution, Playwright for browser automation, and HTTPX for API checks.
 
+Explore the application on Cloudflare preview. [Public website](https://cabinet74-preview.barbershop-project.workers.dev/) · [Admin login](https://cabinet74-preview.barbershop-project.workers.dev/admin/login)
+
 ## Start with the code
 
 - [Booking UI specs](tests/ui/booking/test_appointment.py) and [booking API specs](tests/api/booking/test_booking.py) read as named flow calls.
