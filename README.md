@@ -6,25 +6,25 @@ A QA automation portfolio covering public appointment booking and staff workflow
 
 ## Start with the code
 
-- [Booking lifecycle and staff access](tests/ui/test_appointment.py) expresses each journey as business actions and assertions. The booking lifecycle checks that moving or canceling an appointment changes the public availability API.
-- [Booking Page Object](pages/booking_page.py) and [Staff Page Object](pages/staff_page.py) initialize fixed locators in their constructors and use methods for data-driven locators. [Shared controls](pages/controls.py) select custom dropdown options by stable test IDs and check for horizontal overflow.
-- [pytest fixtures](conftest.py) configure fresh browser and API contexts and select the test date for the active profile. [Test data helpers](support/data.py) use the studio’s timezone and generate synthetic contacts.
-- [API cases](tests/api/test_booking.py) validate the HTTP contract through the [HTTPX client](support/booking_api.py). The concurrency test submits both requests to separate workers before reading the results.
-- The [matrix script](scripts/run-matrix.sh) runs the three profiles with native pytest-playwright flags and writes reports to separate directories.
+- [UI specs](tests/ui/test_appointment.py) and [API specs](tests/api/test_booking.py) read as a sequence of named flow methods.
+- [UI flows](flows/ui) coordinate Page Objects, setup through the API, and assertions. [API flow](flows/api/booking_flow.py) handles request sequences and verifies HTTP responses through the [booking client](api/booking_api.py).
+- [UI fixtures](tests/ui/conftest.py) create Page Objects and flows for the active browser profile. [API fixtures](fixtures/api.py) provide an HTTPX client without a browser.
+- [Page Objects](pages) keep fixed locators in constructors and resolve data-driven locators with methods. [Test data helpers](support/data.py) use the studio’s timezone and generate synthetic contacts.
+- The [matrix script](scripts/run-matrix.sh) runs the HTTP-only API suite and three UI profiles with native pytest-playwright flags.
 
 ## Coverage
 
-| Case | What the test verifies | Desktop Chromium | WebKit 393 × 852 | WebKit 440 × 956 |
-| --- | --- | :---: | :---: | :---: |
-| Q01-01 | Customer books through the public form. Admin finds the appointment in the calendar, reschedules it, and cancels it. Availability releases the correct slot after each change. | ✓ | ✓ | ✓ |
-| Q01-02 | Guests are redirected to login. A barber can view their own appointment without customer contacts and receives a 404 for another barber’s appointment. | ✓ | ✓ | ✓ |
-| Q01-03 | Two simultaneous requests for one slot yield one confirmation and one conflict. The reserved slot disappears from availability. | ✓ | | |
-| Q01-04 | A service can finish at the start of a break. A booking that overlaps that break is rejected. | ✓ | | |
-| Q01-05 | Availability rejects malformed dates. Availability and reservation both reject past dates. | ✓ | | |
+| Case | What the test verifies | HTTP API | Desktop Chromium | WebKit 393 × 852 | WebKit 440 × 956 |
+| --- | --- | :---: | :---: | :---: | :---: |
+| Q01-01 | Customer books through the public form. Admin finds the appointment in the calendar, reschedules it, and cancels it. Availability releases the correct slot after each change. | | ✓ | ✓ | ✓ |
+| Q01-02 | Guests are redirected to login. A barber can view their own appointment without customer contacts and receives a 404 for another barber’s appointment. | | ✓ | ✓ | ✓ |
+| Q01-03 | Two simultaneous requests for one slot yield one confirmation and one conflict. The reserved slot disappears from availability. | ✓ | | | |
+| Q01-04 | A service can finish at the start of a break. A booking that overlaps that break is rejected. | ✓ | | | |
+| Q01-05 | Availability rejects malformed dates. Availability and reservation both reject past dates. | ✓ | | | |
 
-The API cases run once per suite because they exercise the same server for each browser. Both UI cases check horizontal page overflow. WebKit uses iPhone emulation.
+The API suite sends HTTP requests directly to the server. Both UI cases check horizontal page overflow. WebKit uses iPhone emulation.
 
-Verified on 30 November 2026 against the production build and PostgreSQL 17. All nine test executions passed across the three profiles.
+Verified on 30 November 2026 against the production build and PostgreSQL 17. All nine test executions passed across the API suite and three UI profiles.
 
 ## Test environment
 
@@ -51,6 +51,8 @@ uv run --locked mypy
 uv run --locked pytest --collect-only -q
 bash scripts/run-matrix.sh
 ```
+
+For API coverage without browser binaries, run `uv run --locked pytest tests/api` after `uv sync --locked`.
 
 On a fresh Linux machine, add `--with-deps` to the browser install command. For a targeted run against a fresh database, use `uv run --locked pytest tests/ui --browser webkit --device "iPhone 14 Pro" --mobile-width 393 -k q01_01`.
 
