@@ -1,0 +1,32 @@
+[project]
+name = "barbershop-pytest-tests"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "httpx==0.28.1",
+    "mypy==2.4.1",
+    "playwright==1.65.1",
+    "pytest>=9,<10",
+    "pytest-playwright>=0.7,<1",
+    "pytest-html>=4,<5",
+    "ruff==0.17.6",
+    "tzdata",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-config --strict-markers --tracing=retain-on-failure --screenshot=only-on-failure"
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
+
+[tool.mypy]
+strict = true
+files = ["conftest.py", "pages", "support", "tests"]
