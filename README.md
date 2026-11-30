@@ -16,6 +16,8 @@ Explore the application on Cloudflare preview. [Public website](https://cabinet7
 
 ## Coverage
 
+### Booking workflows
+
 | Case | What the test verifies | HTTP API | Desktop Chromium | WebKit 393 × 852 | WebKit 440 × 956 |
 | --- | --- | :---: | :---: | :---: | :---: |
 | Q01-01 | Customer books through the public form. Admin finds the appointment in the calendar, reschedules it, and cancels it. Availability releases the correct slot after each change. | | ✓ | ✓ | ✓ |
@@ -24,9 +26,16 @@ Explore the application on Cloudflare preview. [Public website](https://cabinet7
 | Q01-04 | A service can finish at the start of a break. A booking that overlaps that break is rejected. | ✓ | | | |
 | Q01-05 | Availability rejects malformed dates. Availability and reservation both reject past dates. | ✓ | | | |
 
-The API suite sends HTTP requests directly to the server. Both UI cases check horizontal page overflow. WebKit uses iPhone emulation.
+### UI smoke suite
 
-The local matrix includes public page and private staff page smoke tests in Chromium and WebKit. Staff smoke covers the calendar, catalog, booking editor, clients, reviews, and invitation routes with synthetic data.
+| Area | What the tests verify | Isolated environment | Hosted preview |
+| --- | --- | --- | --- |
+| Public website | Home, services, barbers, reviews, and booking render their expected headings, controls, and links. | Chromium and both WebKit sizes | Chromium |
+| Staff sign-in and guest access | The login form renders and opening `/admin` as a guest leads to staff sign-in. | Chromium and both WebKit sizes | Chromium |
+| Authenticated admin | Calendar, overview, catalog, services, barbers, schedule, gallery, moderation, appointments, and client history render their key controls with synthetic data. | Chromium and both WebKit sizes | |
+| Review invitations | The review form renders and the legacy invitation URL redirects to it. | Chromium and both WebKit sizes | |
+
+The suite checks for horizontal page overflow. The full matrix runs **36 test executions** on a disposable database across HTTP API, Chromium, and WebKit at 393 × 852 and 440 × 956. The [hosted preview job](#smoke-test-the-hosted-preview) runs **7 read-only smoke tests** in Chromium.
 
 ## Test environment
 
