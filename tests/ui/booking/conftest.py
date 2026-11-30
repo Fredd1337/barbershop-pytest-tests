@@ -2,10 +2,11 @@ from typing import Any
 
 import pytest
 
-from config.projects import MOBILE_VIEWPORTS
+from config.ui.projects import MOBILE_VIEWPORTS
 from constants.booking import TIMEZONE
 from fixtures.booking.ui import appointment
 
+booking_day = appointment.booking_day
 booking_lifecycle = appointment.booking_lifecycle
 booking_page = appointment.booking_page
 staff_access = appointment.staff_access

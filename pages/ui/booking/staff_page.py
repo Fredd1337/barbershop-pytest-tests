@@ -3,8 +3,8 @@ from datetime import date
 
 from playwright.sync_api import Locator, Page, Response, expect
 
-from components.select import SelectControl
-from config.environment import credentials
+from components.ui.select import SelectControl
+from config.ui.staff_auth import credentials
 from models.booking import Role
 
 

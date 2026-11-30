@@ -2,7 +2,7 @@ from datetime import date
 
 from playwright.sync_api import Locator, Page
 
-from components.select import SelectControl
+from components.ui.select import SelectControl
 from models.booking import Contact
 
 

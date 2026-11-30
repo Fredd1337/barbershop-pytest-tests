@@ -29,5 +29,5 @@ jobs:
       - run: uv run --locked ruff format --check .
       - run: uv run --locked mypy
       - run: uv run --locked pytest --collect-only -q
-      - run: uv run --locked pytest tests/booking --browser webkit --device "iPhone 14 Pro" --mobile-width 393 --collect-only -q
-      - run: uv run --locked pytest tests/booking --browser webkit --device "iPhone 14 Pro" --mobile-width 440 --collect-only -q
+      - run: uv run --locked pytest tests/ui --browser webkit --device "iPhone 14 Pro" --mobile-width 393 --collect-only -q
+      - run: uv run --locked pytest tests/ui --browser webkit --device "iPhone 14 Pro" --mobile-width 440 --collect-only -q

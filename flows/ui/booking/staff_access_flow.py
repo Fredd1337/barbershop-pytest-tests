@@ -3,9 +3,9 @@ from datetime import date
 
 from playwright.sync_api import Page, expect
 
-from helpers.common.ui_checks import expect_no_page_overflow
+from helpers.ui.ui_checks import expect_no_page_overflow
 from models.booking import StaffAppointment
-from pages.booking.staff_page import StaffPage
+from pages.ui.booking.staff_page import StaffPage
 
 
 class StaffAccessFlow:

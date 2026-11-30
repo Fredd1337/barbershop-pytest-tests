@@ -5,9 +5,9 @@ from playwright.sync_api import Page, expect
 from api_methods.booking.booking_model import BookingModel
 from constants.booking import OWNER_ID, SERVICE_ID
 from helpers.booking.time import slot_start
-from helpers.common.ui_checks import expect_no_page_overflow
-from pages.booking.booking_page import BookingPage
-from pages.booking.staff_page import StaffPage
+from helpers.ui.ui_checks import expect_no_page_overflow
+from pages.ui.booking.booking_page import BookingPage
+from pages.ui.booking.staff_page import StaffPage
 from test_data.booking import ORIGINAL_START, RESCHEDULED_START, customer
 
 

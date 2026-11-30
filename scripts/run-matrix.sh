@@ -12,8 +12,8 @@ run_profile() {
 }
 
 run_profile api tests/api
-run_profile chromium --browser chromium tests/booking
-run_profile webkit-393 --browser webkit --device "iPhone 14 Pro" --mobile-width 393 tests/booking
-run_profile webkit-440 --browser webkit --device "iPhone 14 Pro" --mobile-width 440 tests/booking
+run_profile chromium --browser chromium tests/ui
+run_profile webkit-393 --browser webkit --device "iPhone 14 Pro" --mobile-width 393 tests/ui
+run_profile webkit-440 --browser webkit --device "iPhone 14 Pro" --mobile-width 440 tests/ui
 
 exit "$result"

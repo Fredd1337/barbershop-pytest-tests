@@ -1,6 +1,6 @@
 import pytest
 
-from config.projects import MOBILE_VIEWPORTS
+from config.ui.projects import MOBILE_VIEWPORTS
 
 pytest.register_assert_rewrite("flows")
 
