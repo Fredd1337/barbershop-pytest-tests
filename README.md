@@ -24,11 +24,11 @@ A QA automation portfolio covering public appointment booking and staff workflow
 
 The API suite sends HTTP requests directly to the server. Both UI cases check horizontal page overflow. WebKit uses iPhone emulation.
 
-Verified on 30 November 2026 against the production build and PostgreSQL 17. All nine test executions passed across the API suite and three UI profiles.
+The local matrix includes public page and private staff page smoke tests in Chromium and WebKit. Staff smoke covers the calendar, catalog, booking editor, clients, reviews, and invitation routes with synthetic data.
 
 ## Test environment
 
-Use a local test instance of cabinet.74 with a fresh PostgreSQL database and synthetic data. The application repository is private. The public workflow runs static checks and collects tests. End-to-end execution runs in the application’s CI and requires an instance with this seed locally.
+Use a local test instance of cabinet.74 with a fresh PostgreSQL database and synthetic data. The application repository is private. The public repository runs static checks and public smoke tests on the hosted preview. The application’s CI runs the complete suite on an isolated PostgreSQL database.
 
 - HTTP origin in `E2E_BASE_URL` (default `http://localhost:3100`)
 - Credentials in `BOOKING_DEMO_ADMIN_EMAIL`, `BOOKING_DEMO_ADMIN_PASSWORD`, `BOOKING_DEMO_BARBER_EMAIL`, and `BOOKING_DEMO_BARBER_PASSWORD`
@@ -36,7 +36,15 @@ Use a local test instance of cabinet.74 with a fresh PostgreSQL database and syn
 - Two active barbers at the location. ID 101 is `Test Barber One` and ID 102 is `Test Barber Two`. The BARBER account is linked to ID 101.
 - Both barbers work Monday–Friday, 10:00–13:00 and 14:00–18:00, with 15-minute slot steps. Keep external calendars disconnected.
 
-The suite generates synthetic customer data and reserves a different Monday for each browser profile. Start with a fresh database for each full run or rerun. Some API scenarios intentionally leave confirmed appointments, and automatic retries are disabled.
+The suite generates synthetic customer data and reserves a different Monday for each browser profile. Start with a fresh database for each full run or rerun. The cabinet.74 VS Code workspace prepares a fresh disposable database when running its test tasks.
+
+## Smoke test the hosted preview
+
+The **Browser smoke against Cloudflare preview** job runs Chromium after pushes to `main` and manual workflow dispatches. It checks public pages, the staff login screen, and the guest redirect with read-only browser traffic. Reports are attached to the Actions run.
+
+```sh
+E2E_PREVIEW=1 uv run --locked pytest tests/ui/smoke/test_public.py --browser chromium
+```
 
 ## Run locally
 

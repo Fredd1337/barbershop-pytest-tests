@@ -31,3 +31,36 @@ jobs:
       - run: uv run --locked pytest --collect-only -q
       - run: uv run --locked pytest tests/ui --browser webkit --device "iPhone 14 Pro" --mobile-width 393 --collect-only -q
       - run: uv run --locked pytest tests/ui --browser webkit --device "iPhone 14 Pro" --mobile-width 440 --collect-only -q
+
+  preview-smoke:
+    name: Browser smoke against Cloudflare preview
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: "0.13.10"
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run --locked playwright install --with-deps chromium
+      - name: Run public page tests
+        env:
+          E2E_PREVIEW: "1"
+        run: |
+          uv run --locked pytest tests/ui/smoke/test_public.py --browser chromium \
+            --output test-results/preview/artifacts \
+            --junitxml test-results/preview/junit.xml --html test-results/preview/index.html
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: "!cancelled()"
+        with:
+          name: python-preview-smoke
+          path: test-results/preview
+          retention-days: 7
