@@ -2,11 +2,13 @@ from datetime import date
 
 from playwright.sync_api import Page, expect
 
-from api.booking_api import BookingApi
-from pages.booking_page import BookingPage
-from pages.controls import expect_no_page_overflow
-from pages.staff_page import StaffPage
-from support.data import OWNER_ID, SERVICE_ID, customer, slot_start
+from api_methods.booking.booking_model import BookingModel
+from constants.booking import OWNER_ID, SERVICE_ID
+from helpers.booking.time import slot_start
+from helpers.common.ui_checks import expect_no_page_overflow
+from pages.booking.booking_page import BookingPage
+from pages.booking.staff_page import StaffPage
+from test_data.booking import ORIGINAL_START, RESCHEDULED_START, customer
 
 
 class BookingLifecycleFlow:
@@ -15,7 +17,7 @@ class BookingLifecycleFlow:
         page: Page,
         booking: BookingPage,
         staff: StaffPage,
-        api: BookingApi,
+        api: BookingModel,
         day: date,
     ) -> None:
         self._page = page
@@ -24,36 +26,44 @@ class BookingLifecycleFlow:
         self._api = api
         self._day = day
         self._client = customer()
-        self._original = slot_start(day, "15:00")
-        self._moved = slot_start(day, "16:00")
+        self._original = slot_start(day, ORIGINAL_START)
+        self._moved = slot_start(day, RESCHEDULED_START)
 
-    def book_and_verify_confirmation(self) -> None:
+    def book_appointment(self) -> None:
         self._booking.open_slots(OWNER_ID, SERVICE_ID, self._day)
         expect_no_page_overflow(self._page)
         self._booking.confirm(self._original, self._client)
+
+    def expect_booking_confirmation(self) -> None:
         expect(self._booking.confirmation).to_be_visible()
 
-    def open_confirmed_appointment_as_admin(self) -> None:
+    def open_appointment_as_admin(self) -> None:
         self._staff.login("ADMIN")
         self._staff.open_calendar(self._day)
         expect(self._staff.calendar_heading).to_be_visible()
         expect_no_page_overflow(self._page)
         self._staff.client_link(self._client.name).click()
+
+    def expect_confirmed_appointment(self) -> None:
         expect(self._staff.start_time).to_have_attribute("datetime", self._original)
         expect(self._staff.client_detail(self._client.phone)).to_be_visible()
         expect(self._staff.client_detail(self._client.email)).to_be_visible()
         assert self._original not in self._api.available_starts(self._day)
 
-    def reschedule_and_verify_availability(self) -> None:
+    def reschedule_appointment(self) -> None:
         self._staff.open_move()
         expect_no_page_overflow(self._page)
         self._staff.move_to(self._moved)
+
+    def expect_rescheduled_appointment(self) -> None:
         expect(self._staff.start_time).to_have_attribute("datetime", self._moved)
         available = self._api.available_starts(self._day)
         assert self._original in available
         assert self._moved not in available
 
-    def cancel_and_verify_slot_released(self) -> None:
+    def cancel_appointment(self) -> None:
         self._staff.cancel()
+
+    def expect_cancelled_appointment(self) -> None:
         expect(self._staff.status).to_have_text("Скасовано")
         assert self._moved in self._api.available_starts(self._day)

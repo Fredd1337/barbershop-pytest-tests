@@ -6,10 +6,10 @@ A QA automation portfolio covering public appointment booking and staff workflow
 
 ## Start with the code
 
-- [UI specs](tests/ui/test_appointment.py) and [API specs](tests/api/test_booking.py) read as a sequence of named flow methods.
-- [UI flows](flows/ui) coordinate Page Objects, setup through the API, and assertions. [API flow](flows/api/booking_flow.py) handles request sequences and verifies HTTP responses through the [booking client](api/booking_api.py).
-- [UI fixtures](tests/ui/conftest.py) create Page Objects and flows for the active browser profile. [API fixtures](fixtures/api.py) provide an HTTPX client without a browser.
-- [Page Objects](pages) keep fixed locators in constructors and resolve data-driven locators with methods. [Test data helpers](support/data.py) use the studio’s timezone and generate synthetic contacts.
+- [Booking UI specs](tests/booking/test_appointment.py) and [booking API specs](tests/api/booking/test_booking.py) read as named flow calls.
+- [UI flows](flows/booking) coordinate page actions and assertions. The [API flow](flows/api/booking/booking_api_flow.py) runs HTTP scenarios and prepares appointments through the [booking model](api_methods/booking/booking_model.py).
+- [API fixtures](fixtures/booking/api) provide an HTTPX client and the booking flow. [UI fixtures](fixtures/booking/ui) extend that setup through the [scoped pytest conftest](tests/booking/conftest.py) and provide browser pages and UI flows.
+- [Page Objects](pages/booking) keep fixed locators in constructors and use reusable [components](components). [Helpers](helpers) handle dates and overflow checks. [Constants](constants) identify the seeded catalog, and [test data](test_data) defines scenario values and creates synthetic contacts.
 - The [matrix script](scripts/run-matrix.sh) runs the HTTP-only API suite and three UI profiles with native pytest-playwright flags.
 
 ## Coverage
@@ -54,6 +54,6 @@ bash scripts/run-matrix.sh
 
 For API coverage without browser binaries, run `uv run --locked pytest tests/api` after `uv sync --locked`.
 
-On a fresh Linux machine, add `--with-deps` to the browser install command. For a targeted run against a fresh database, use `uv run --locked pytest tests/ui --browser webkit --device "iPhone 14 Pro" --mobile-width 393 -k q01_01`.
+On a fresh Linux machine, add `--with-deps` to the browser install command. For a targeted run against a fresh database, use `uv run --locked pytest tests/booking --browser webkit --device "iPhone 14 Pro" --mobile-width 393 -k q01_01`.
 
 Each matrix profile writes an HTML report and JUnit XML under `test-results/`. Failed browser tests retain traces and screenshots. Open a trace with `uv run --locked playwright show-trace path/to/trace.zip`.

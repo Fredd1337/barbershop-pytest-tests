@@ -3,8 +3,9 @@ from datetime import date
 
 from playwright.sync_api import Locator, Page, Response, expect
 
-from pages.controls import SelectControl
-from support.data import Role, credentials
+from components.select import SelectControl
+from config.environment import credentials
+from models.booking import Role
 
 
 class StaffPage:

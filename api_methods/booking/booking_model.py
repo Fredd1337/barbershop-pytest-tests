@@ -3,10 +3,12 @@ from datetime import date
 
 from httpx import Client, Response
 
-from support.data import LOCATION_ID, OWNER_ID, SERVICE_ID, Contact, slot_start
+from constants.booking import LOCATION_ID, OWNER_ID, SERVICE_ID
+from helpers.booking.time import slot_start
+from models.booking import Contact
 
 
-class BookingApi:
+class BookingModel:
     def __init__(self, client: Client) -> None:
         self.client = client
 
