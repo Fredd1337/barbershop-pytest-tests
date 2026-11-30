@@ -1,11 +1,15 @@
-import re
-
 from playwright.sync_api import Page
 
 
-def choose_option(page: Page, label: str, option: str | re.Pattern[str]) -> None:
-    page.get_by_role("button", name=re.compile(f"^{re.escape(label)} ")).click()
-    page.get_by_role("option", name=option, exact=isinstance(option, str)).click()
+class SelectControl:
+    def __init__(self, page: Page, test_id: str) -> None:
+        self._page = page
+        self._test_id = test_id
+        self._trigger = page.get_by_test_id(test_id)
+
+    def choose(self, value: int | str) -> None:
+        self._trigger.click()
+        self._page.get_by_test_id(f"{self._test_id}-option-{value}").click()
 
 
 def expect_no_page_overflow(page: Page) -> None:

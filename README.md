@@ -7,7 +7,7 @@ A QA automation portfolio covering public appointment booking and staff workflow
 ## Start with the code
 
 - [Booking lifecycle and staff access](tests/ui/test_appointment.py) expresses each journey as business actions and assertions. The booking lifecycle checks that moving or canceling an appointment changes the public availability API.
-- [Booking Page Object](pages/booking_page.py) and [Staff Page Object](pages/staff_page.py) encapsulate accessible locators and interactions. [Shared controls](pages/controls.py) handle the custom dropdown and overflow check.
+- [Booking Page Object](pages/booking_page.py) and [Staff Page Object](pages/staff_page.py) initialize fixed locators in their constructors and use methods for data-driven locators. [Shared controls](pages/controls.py) select custom dropdown options by stable test IDs and check for horizontal overflow.
 - [pytest fixtures](conftest.py) configure fresh browser and API contexts and select the test date for the active profile. [Test data helpers](support/data.py) use the studio’s timezone and generate synthetic contacts.
 - [API cases](tests/api/test_booking.py) validate the HTTP contract through the [HTTPX client](support/booking_api.py). The concurrency test submits both requests to separate workers before reading the results.
 - The [matrix script](scripts/run-matrix.sh) runs the three profiles with native pytest-playwright flags and writes reports to separate directories.

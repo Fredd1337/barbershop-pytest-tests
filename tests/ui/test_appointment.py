@@ -10,8 +10,7 @@ from support.booking_api import BookingApi
 from support.data import (
     OTHER_ID,
     OWNER_ID,
-    OWNER_NAME,
-    SERVICE_NAME,
+    SERVICE_ID,
     customer,
     slot_start,
 )
@@ -24,31 +23,31 @@ def test_q01_01_customer_books_and_staff_reschedules_and_cancels(
     original = slot_start(ui_date, "15:00")
     moved = slot_start(ui_date, "16:00")
 
-    booking.open_slots(OWNER_NAME, SERVICE_NAME, ui_date)
+    booking.open_slots(OWNER_ID, SERVICE_ID, ui_date)
     expect_no_page_overflow(page)
-    booking.confirm("15:00", client)
-    expect(booking.confirmation()).to_be_visible()
+    booking.confirm(original, client)
+    expect(booking.confirmation).to_be_visible()
 
     staff.login("ADMIN")
     staff.open_calendar(ui_date)
-    expect(staff.calendar_heading()).to_be_visible()
+    expect(staff.calendar_heading).to_be_visible()
     expect_no_page_overflow(page)
     staff.client_link(client.name).click()
-    expect(staff.start_time()).to_have_attribute("datetime", original)
+    expect(staff.start_time).to_have_attribute("datetime", original)
     expect(staff.client_detail(client.phone)).to_be_visible()
     expect(staff.client_detail(client.email)).to_be_visible()
     assert original not in api.available_starts(ui_date)
 
     staff.open_move()
     expect_no_page_overflow(page)
-    staff.move_to("16:00")
-    expect(staff.start_time()).to_have_attribute("datetime", moved)
+    staff.move_to(moved)
+    expect(staff.start_time).to_have_attribute("datetime", moved)
     after_move = api.available_starts(ui_date)
     assert original in after_move
     assert moved not in after_move
 
     staff.cancel()
-    expect(staff.status("Скасовано")).to_be_visible()
+    expect(staff.status).to_have_text("Скасовано")
     assert moved in api.available_starts(ui_date)
 
 

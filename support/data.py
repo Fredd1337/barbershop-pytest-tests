@@ -9,8 +9,6 @@ from zoneinfo import ZoneInfo
 TIMEZONE = "Europe/Kyiv"
 LOCATION_ID = SERVICE_ID = OWNER_ID = 101
 OTHER_ID = 102
-OWNER_NAME = "Test Barber One"
-SERVICE_NAME = "Test Haircut"
 Role = Literal["ADMIN", "BARBER"]
 
 
