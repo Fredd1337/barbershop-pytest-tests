@@ -51,7 +51,7 @@ The suite generates synthetic customer data and reserves a different Monday for 
 
 ## Smoke test the hosted preview
 
-The **Browser smoke against Cloudflare preview** job runs Chromium after pushes to `main` and manual workflow dispatches. It checks public pages, the staff login screen, and the guest redirect with read-only browser traffic. Reports are attached to the Actions run.
+To run **Browser smoke against Cloudflare preview**, open **Actions → Checks → Run workflow** on `main`. The job checks public pages, the staff login screen, and the guest redirect in Chromium with read-only browser traffic. Reports are attached to the Actions run.
 
 ```sh
 E2E_PREVIEW=1 uv run --locked pytest tests/ui/smoke/test_public.py --browser chromium
