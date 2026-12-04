@@ -47,7 +47,7 @@ Use a local test instance of cabinet.74 with a fresh PostgreSQL database and syn
 - Two active barbers at the location. ID 101 is `Test Barber One` and ID 102 is `Test Barber Two`. The BARBER account is linked to ID 101.
 - Both barbers work Monday–Friday, 10:00–13:00 and 14:00–18:00, with 15-minute slot steps. Keep external calendars disconnected.
 
-The suite generates synthetic customer data and reserves a different Monday for each browser profile. Start with a fresh database for each full run or rerun. The cabinet.74 VS Code workspace prepares a fresh disposable database when running its test tasks.
+The suite generates synthetic customer data and starts each browser profile on a different Monday. Failed tests can retry twice. Booking fixtures use Tuesday on the first retry and Wednesday on the second, so appointments created by earlier attempts stay outside the new attempt's date. Start with a fresh database for each full run. The cabinet.74 VS Code workspace prepares a fresh disposable database when running its test tasks.
 
 ## Smoke test the hosted preview
 

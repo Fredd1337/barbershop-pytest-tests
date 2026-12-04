@@ -3,7 +3,6 @@ from uuid import uuid4
 
 from models.booking import Contact
 
-CONCURRENT_START = "10:00"
 LAST_START_BEFORE_BREAK = "12:15"
 OVERLAPPING_START = "12:30"
 BREAK_START = "13:00"
