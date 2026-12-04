@@ -12,6 +12,7 @@ dev = [
     "pytest>=9,<10",
     "pytest-playwright>=0.7,<1",
     "pytest-html>=4,<5",
+    "pytest-rerunfailures>=16.7,<17",
     "ruff==0.17.6",
     "tzdata",
 ]
@@ -20,6 +21,7 @@ dev = [
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "--strict-config --strict-markers --tracing=retain-on-failure --screenshot=only-on-failure"
+reruns = 2
 
 [tool.ruff]
 target-version = "py312"

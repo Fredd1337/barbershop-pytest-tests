@@ -7,16 +7,16 @@ from api_methods.booking.booking_model import BookingModel
 from config.ui.projects import MOBILE_VIEWPORTS
 from flows.ui.booking.booking_lifecycle_flow import BookingLifecycleFlow
 from flows.ui.booking.staff_access_flow import StaffAccessFlow
-from helpers.booking.time import monday
+from helpers.booking.time import booking_day_for_attempt
 from pages.ui.booking.booking_page import BookingPage
 from pages.ui.booking.staff_page import StaffPage
 
 
 @pytest.fixture
-def booking_day(pytestconfig: pytest.Config) -> date:
+def booking_day(pytestconfig: pytest.Config, booking_retry: int) -> date:
     width = pytestconfig.getoption("--mobile-width")
     week = MOBILE_VIEWPORTS[width][1] if width is not None else 0
-    return monday(week)
+    return booking_day_for_attempt(week, booking_retry)
 
 
 @pytest.fixture

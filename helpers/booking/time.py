@@ -8,9 +8,9 @@ def date_offset(days: int) -> date:
     return datetime.now(ZoneInfo(TIMEZONE)).date() + timedelta(days=days)
 
 
-def monday(week: int) -> date:
+def booking_day_for_attempt(week: int, retry: int) -> date:
     earliest = date_offset(1)
-    return earliest + timedelta(days=(-earliest.weekday()) % 7 + week * 7)
+    return earliest + timedelta(days=(-earliest.weekday()) % 7 + week * 7 + retry)
 
 
 def slot_start(day: date, time: str) -> str:

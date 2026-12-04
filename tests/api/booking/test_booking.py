@@ -1,7 +1,6 @@
 from flows.api.booking.booking_api_flow import BookingApiFlow
 from test_data.booking import (
     BREAK_START,
-    CONCURRENT_START,
     LAST_START_BEFORE_BREAK,
     OVERLAPPING_START,
 )
@@ -10,9 +9,9 @@ from test_data.booking import (
 def test_q01_03_concurrent_requests_produce_one_booking_and_one_conflict(
     booking_api_flow: BookingApiFlow,
 ) -> None:
-    booking_api_flow.expect_available(CONCURRENT_START)
-    booking_api_flow.expect_one_reservation_wins(CONCURRENT_START)
-    booking_api_flow.expect_unavailable(CONCURRENT_START)
+    starts_at = booking_api_flow.first_available_start()
+    booking_api_flow.expect_one_reservation_wins(starts_at)
+    booking_api_flow.expect_unavailable(starts_at)
 
 
 def test_q01_04_service_may_end_at_closing_but_cannot_cross_a_break(

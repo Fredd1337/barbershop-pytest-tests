@@ -31,12 +31,17 @@ class BookingModel:
     def reserve(
         self, day: date, time: str, contact: Contact, barber_id: int = OWNER_ID
     ) -> Response:
+        return self.reserve_at(day, slot_start(day, time), contact, barber_id)
+
+    def reserve_at(
+        self, day: date, starts_at: str, contact: Contact, barber_id: int = OWNER_ID
+    ) -> Response:
         return self.client.post(
             "/api/booking/appointments",
             json={
                 **self._query(day, barber_id),
                 **asdict(contact),
-                "startsAt": slot_start(day, time),
+                "startsAt": starts_at,
             },
         )
 
